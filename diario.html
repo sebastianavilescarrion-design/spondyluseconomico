@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- =====================================================================
+     ZONA PARA EDITAR  ·  Cambia solo lo que está entre comillas "..."
+     Guarda el archivo y vuelve a abrirlo en el navegador para ver el cambio.
+     ===================================================================== -->
+<script>
+window.DIARIO = {
+  // 1. Nombre del diario. La última palabra sale en el color de marca.
+  nombre: "La Ría",
+
+  // 2. Frase que aparece debajo del nombre.
+  lema: "Diario de economía y mercados del Ecuador",
+
+  // 3. Ciudad y país (arriba a la derecha y en el pie de página).
+  ciudad: "Guayaquil, Ecuador",
+
+  // 4. Correo de contacto (pie de página).
+  correo: "redaccion@ejemplo.com",
+
+  // 5. Color de marca, en código hexadecimal (busca "selector de color" en Google).
+  color: "#1478b8",
+
+  // 6. Aviso legal del pie de página.
+  aviso: "La información de mercado es referencial y no constituye recomendación de inversión.",
+
+  // 7. Aviso amarillo de arriba. Déjalo vacío ("") para ocultarlo.
+  avisoPrueba: "Nombre provisional. Notas, códigos y precios son de ejemplo, no datos reales de la bolsa.",
+
+  // 8. Secciones del menú. "Portada" y "Mercados" deben quedarse.
+  secciones: ["Portada","Mercados","Economía","Empresas","Banca","Finanzas personales","Internacional","Opinión"],
+
+  // 9. Acciones de la cinta y la tabla. Orden: código, empresa, cierre, cierre anterior, monto negociado.
+  acciones: [
+    ["FAV", "Corporación Favorita", 2.10, 2.08, 184000],
+    ["HOL", "Holcim Ecuador", 41.50, 41.90, 62000],
+    ["PIC", "Banco Pichincha", 88.00, 88.00, 15000],
+    ["BGU", "Banco Guayaquil", 1.02, 1.00, 97000],
+    ["PRO", "Produbanco", 0.82, 0.83, 71000],
+    ["CNA", "Cervecería Nacional", 36.00, 35.40, 8400],
+    ["BOL", "Banco Bolivariano", 1.15, 1.15, 12500],
+    ["SCA", "San Carlos", 0.68, 0.66, 9800],
+    ["SUR", "Surpapelcorp", 3.20, 3.25, 5600],
+    ["CON", "Conclina", 2.45, 2.40, 3100]
+  ],
+
+  // 10. Fecha de esa jornada (año-mes-día).
+  fechaJornada: "2026-12-07"
+};
+</script>
+<!-- ===================== FIN DE LA ZONA PARA EDITAR ===================== -->
+<title>Diario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a serious financial daily from Guayaquil: dense, exact, trustworthy
+   IDEA the front page of a printed business newspaper with its market table, set in Guayaquil celeste
+   PICTURE the live market strip and closing table of Ecuadorian stocks, plus the lead story's chart
+   COLOUR white paper, black ink, celeste brand, green up, red down
+   TYPE Newsreader headlines + Public Sans text + Plex Mono for prices
+   LAYOUT masthead, ticker strip, section bar; lead + market table; grid; opinion + most read; desk to update prices and publish */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1216);--ink:light-dark(#111418,#eef2f5);--soft:light-dark(#545c66,#a9b3bd);--line:light-dark(#d9dee3,#29323b);--cel:light-dark(#1478b8,#5fb8ee);--celbg:light-dark(#eaf4fb,#132636);--up:light-dark(#0a7d43,#3ddc84);--dn:light-dark(#c8272d,#ff6b6b);--panel:light-dark(#f5f7f9,#151b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Newsreader,Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.eq{color:var(--soft)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{border-bottom:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding-block:8px}
+.mast{padding-block:16px 10px;text-align:center}
+.logo{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.03em}
+.logo b{color:var(--cel)}
+.mast p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.tape{background:#0d1b26;color:#e9f1f7;overflow:hidden;border-block:1px solid #000}
+.tape .row{display:flex;width:max-content;gap:34px;padding:9px 0;font-size:14px}
+.tape .row span b{font-weight:600;margin-right:8px;font-family:"Public Sans",sans-serif}
+.tape .up{color:#3ddc84}.tape .dn{color:#ff7a7a}
+@media(prefers-reduced-motion:no-preference){.tape .row{animation:mv 45s linear infinite}.tape:hover .row{animation-play-state:paused}@keyframes mv{to{transform:translateX(-50%)}}}
+@media(prefers-reduced-motion:reduce){.tape{overflow-x:auto}}
+.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-block:3px double var(--ink)}
+.sec .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.sec button{flex:none;background:none;border:0;padding:12px 11px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;border-bottom:3px solid transparent}
+.sec button[aria-pressed=true]{color:var(--cel);border-bottom-color:var(--cel)}
+.sec .pub{margin-left:auto;color:var(--cel)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.flash{background:var(--celbg);font-size:14.5px}
+.flash .wrap{display:flex;gap:12px;align-items:baseline;padding-block:9px;flex-wrap:wrap}
+.flash strong{color:var(--cel)}
+main>.wrap{padding-block:24px}
+.lead{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px;border-bottom:1px solid var(--line);padding-bottom:26px}
+.main{cursor:pointer}
+.main h1{font-size:clamp(32px,4vw,48px);margin:8px 0 10px}
+.main:hover h1,.card:hover h3,.side .it:hover h3,.mr li:hover h4{color:var(--cel)}
+.dek{font-size:18px;color:var(--soft);margin:0 0 8px;max-width:62ch}
+.kick{font-size:13.5px;font-weight:700;color:var(--cel)}
+.by{font-size:13.5px;color:var(--soft)}
+.fig{position:relative;height:clamp(200px,24vw,300px);margin-top:16px;border-top:1px solid var(--line)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.mk h2{font-size:24px}
+.mk .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:3px solid var(--ink);padding-top:8px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-size:12.5px;font-weight:600;color:var(--soft);text-align:right;padding:6px 6px;border-bottom:1px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+td .co{display:block;font-size:12.5px;color:var(--soft);white-space:normal}
+.scroll{overflow-x:auto}
+.side .it{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.side h3{font-size:19px;margin:4px 0}
+.blk{padding-top:28px}
+.blkh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:18px}
+.blkh h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px 26px}
+.card{cursor:pointer;display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px}
+.op{background:var(--celbg);padding:22px;cursor:pointer;border-left:4px solid var(--cel)}
+.op h3{font-size:26px;margin:6px 0 8px}
+.op p{margin:0;color:var(--soft)}
+.mr ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.mr li{counter-increment:m;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.mr li::before{content:counter(m);font:700 30px/1 Newsreader,Georgia,serif;color:var(--cel)}
+.mr h4{font-size:18px}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{position:relative;height:16px;background:var(--panel)}
+.bar .tr i{position:absolute;top:0;bottom:0;left:50%}
+.bar .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--soft)}
+.empty{padding:30px;text-align:center;color:var(--soft);border:1.5px dashed var(--line)}
+.reader{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,#000 55%,transparent);display:none;padding:max(3vw,10px)}
+.reader.on{display:grid;place-items:center}
+.sheet{background:var(--bg);color:var(--ink);border-radius:6px;max-width:780px;width:100%;max-height:100%;overflow:auto;padding:clamp(22px,4vw,48px)}
+.sheet h2{font-size:clamp(30px,4vw,44px);margin:8px 0 10px}
+.sheet .body p{margin:0 0 1em;max-width:66ch;font-size:17px}
+.sheet .body h3{font-size:23px;margin:1.3em 0 .4em}
+.close{float:right;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:3px;border:0;background:var(--cel);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.desk{background:var(--panel);border-top:1px solid var(--line)}
+.desk>.wrap{padding-block:clamp(28px,4vw,56px)}
+.desk h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);margin-top:18px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,3vw,24px);display:grid;gap:14px;align-content:start}
+.box h3{font-size:22px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}
+.chk input{width:22px;height:22px;min-height:0}
+input,select,textarea{font:16px "Public Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:3px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:140px;resize:vertical;line-height:1.55}
+.ed td{padding:5px 4px}
+.ed input{min-height:40px;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:15px;padding:6px 8px;width:6.5em}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:13.5px;color:var(--soft);margin:0}
+.ok{font-weight:600;color:var(--cel);min-height:1.4em;margin:0}
+footer{background:#0d1b26;color:#dbe7f0}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;padding-block:40px}
+footer .logo{font-size:40px;color:#fff}
+footer h4{font-family:"Public Sans",sans-serif;font-size:15px;margin-bottom:8px;color:#fff}
+footer p{margin:0 0 6px;font-size:14.5px}
+@media(max-width:900px){.lead,.two,.dg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.top .ed2{display:none}.bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) 5em}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="today"></span><span class="ed2" id="ciu"></span></div></div>
+<header class="wrap mast"><span class="logo" id="lg1"></span><p id="lema"></p></header>
+<div class="tape" aria-label="Cotizaciones del último cierre"><div class="row num" id="tape"></div></div>
+<nav class="sec" aria-label="Secciones"><div class="wrap" id="secs"></div></nav>
+<div class="flash" id="flash"><div class="wrap"><strong>Aviso</strong><span id="flt"></span></div></div>
+
+<main><div class="wrap" id="view"></div>
+<section class="desk" id="redaccion"><div class="wrap">
+  <h2>Redacción</h2>
+  <p class="note" style="font-size:15px">Así actualizarías el diario. En la versión final esto estará en un panel privado con contraseña.</p>
+  <div class="dg">
+    <div class="box">
+      <h3>Actualizar cotizaciones tras la jornada</h3>
+      <label for="jd">Fecha de la jornada<input id="jd" type="date"></label>
+      <div class="scroll"><table class="ed"><thead><tr><th>Emisor</th><th>Cierre (USD)</th><th>Monto negociado (USD)</th></tr></thead><tbody id="edb"></tbody></table></div>
+      <div class="acts"><button class="btn" type="button" id="sv">Guardar cierre</button><button class="btn ghost" type="button" id="nj">Empezar nueva jornada</button><button class="btn ghost" type="button" id="rq">Volver a los valores del archivo</button></div>
+      <p class="ok" id="qok" role="status"></p>
+      <p class="note">"Empezar nueva jornada" toma el cierre actual como cierre anterior, para que la variación del día se calcule sola.</p>
+    </div>
+    <form class="box" id="f">
+      <h3>Publicar una nota</h3>
+      <label for="ft">Titular<input id="ft" required maxlength="140"></label>
+      <label for="fd">Entradilla<input id="fd" required maxlength="220" placeholder="Una o dos frases que resuman la nota"></label>
+      <div class="row2"><label for="fs">Sección<select id="fs"></select></label><label for="fa">Autor<input id="fa" value="Redacción"></label></div>
+      <label for="fb">Texto<textarea id="fb" required placeholder="Una línea en blanco separa párrafos; ### al inicio de una línea crea un subtítulo."></textarea></label>
+      <label class="chk" for="fl"><input type="checkbox" id="fl"> Nota principal de la portada</label>
+      <div class="acts"><button class="btn" type="submit">Publicar (prueba)</button><button class="btn ghost" type="button" id="rs">Borrar mis pruebas</button></div>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+  <p class="note" style="margin-top:14px">En este prototipo los cambios se guardan solo en tu navegador; nadie más los ve.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><span class="logo" id="lg2"></span><p style="margin-top:8px" id="pie"></p></div>
+  <div><h4>Contacto</h4><p id="mail"></p></div>
+  <div><h4>Aviso</h4><p id="avi"></p></div>
+</div></footer>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rt"><article class="sheet" id="sheet"></article></div>
+
+<script>
+{
+const C=window.DIARIO||{};
+const SECS=C.secciones||["Portada","Mercados"];
+const Q0=(C.acciones||[]).map(r=>({c:r[0],n:r[1],p:r[2],a:r[3],v:r[4]}));
+const QK="la-ria-cot",NK="la-ria-notas";
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const n0=new Date(),ld=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+let M=load(QK,null);if(!M||M.base!==JSON.stringify(C.acciones)){M={d:C.fechaJornada||ld(n0),q:Q0.map(x=>({...x})),base:JSON.stringify(C.acciones)}}
+const BASE=[
+{id:"n1",s:"Mercados",t:"El mercado de valores ecuatoriano apunta a otro año récord de negociaciones",d:"Las bolsas de Quito y Guayaquil proyectan cerca de USD 20.000 millones negociados en 2026. La renta fija sigue dominando.",a:"Redacción",h:1,f:"2026-12-07",b:"Las proyecciones del sector apuntan a que las negociaciones bursátiles en Ecuador ronden los USD 20.000 millones en 2026, según reportó Primicias.\n\n### Renta fija manda\nLa mayor parte del volumen corresponde a renta fija: obligaciones, papel comercial y títulos del Estado. Las acciones son todavía una fracción pequeña del total.\n\n### Qué mirar\nLa liquidez de las acciones locales es baja: pocas empresas concentran la mayoría de las operaciones, por lo que un solo negocio puede mover mucho el precio de un día.\n\nTexto de ejemplo para mostrar el formato de la nota principal."},
+{id:"n2",s:"Finanzas personales",t:"Cómo leer una cotización de la bolsa sin ser experto",d:"Cierre, variación y monto negociado: lo que dice cada columna de la tabla de mercados.",a:"Redacción",f:"2026-12-06",b:"El cierre es el último precio al que se negoció una acción en la jornada. La variación compara ese precio con el cierre anterior.\n\n### Monto negociado\nIndica cuánto dinero cambió de manos. Un precio que sube con poco monto dice menos que uno que sube con mucho."},
+{id:"n3",s:"Economía",t:"Dolarización: por qué las decisiones de la Fed se sienten en Ecuador",d:"Sin política monetaria propia, las tasas de Estados Unidos influyen en el crédito local.",a:"Redacción",f:"2026-12-05",b:"Desde el año 2000 Ecuador usa el dólar como moneda oficial. Eso significa que el país no fija su propia tasa de política monetaria.\n\n### El canal del crédito\nCuando las tasas internacionales suben, el financiamiento externo se encarece y eso puede trasladarse al costo del crédito local."},
+{id:"n4",s:"Opinión",t:"Más empresas medianas deberían mirar la bolsa",d:"Emitir obligaciones o papel comercial puede costar menos que un crédito bancario.",a:"Consejo editorial",f:"2026-12-04",b:"El mercado de valores sigue siendo, para muchas empresas medianas, un territorio desconocido.\n\nTexto de ejemplo para mostrar el formato de una columna de opinión."},
+{id:"n5",s:"Banca",t:"Qué revisar en los resultados trimestrales de un banco",d:"Morosidad, liquidez y rentabilidad sobre patrimonio: tres indicadores para empezar.",a:"Redacción",f:"2026-12-03",b:"La morosidad mide qué parte de la cartera no se está pagando a tiempo. La liquidez, cuánto dinero disponible tiene el banco frente a sus depósitos. El ROE, cuánto gana sobre el capital de sus accionistas."},
+{id:"n6",s:"Empresas",t:"Acciones u obligaciones: dos formas de financiarse en bolsa",d:"Con las acciones entran nuevos socios; con las obligaciones, la empresa se endeuda y paga intereses.",a:"Redacción",f:"2026-12-02",b:"Una acción da una parte de la propiedad de la empresa. Una obligación es una deuda con plazo e interés definidos.\n\nTexto de ejemplo."},
+{id:"n7",s:"Internacional",t:"Petróleo y riesgo país: la pareja que vigilan los inversionistas",d:"Por qué el precio del crudo y el diferencial de los bonos suelen moverse juntos para Ecuador.",a:"Redacción",f:"2026-12-01",b:"El petróleo es una fuente importante de ingresos fiscales y de dólares para Ecuador, por eso su precio pesa en la percepción de riesgo de los bonos del país.\n\nTexto de ejemplo."},
+{id:"n8",s:"Finanzas personales",t:"Fondo de emergencia: cuántos meses de gastos guardar",d:"La recomendación habitual va de tres a seis meses de gastos básicos.",a:"Redacción",f:"2026-11-30",b:"Un fondo de emergencia evita endeudarse ante imprevistos. Lo usual es apuntar a entre tres y seis meses de gastos esenciales, en un lugar seguro y de fácil acceso."}
+];
+let mine=load(NK,[]),sec="Portada";
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("es-EC",{day:"numeric",month:"long"})};
+const fmtL=d=>{const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("es-EC",{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
+const usd=(x,dg=2)=>"$"+Number(x).toLocaleString("en-US",{minimumFractionDigits:dg,maximumFractionDigits:dg});
+const chg=q=>q.a?(q.p-q.a)/q.a*100:0;
+const cls=x=>x>0.0001?"up":x<-0.0001?"dn":"eq";
+const pct=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(2)+"%";
+const arrow=x=>x>0.0001?"▲":x<-0.0001?"▼":"■";
+const all=()=>[...mine,...BASE];
+function tape(){const s=M.q.map(q=>{const c=chg(q);return `<span><b>${esc(q.c)}</b>${usd(q.p)} <i class="${cls(c)}" style="font-style:normal">${arrow(c)} ${pct(c)}</i></span>`}).join("");document.getElementById("tape").innerHTML=s+s}
+function table(full){return `<div class="scroll"><table><thead><tr><th>Emisor</th><th>Cierre</th><th>Var.</th>${full?"<th>Anterior</th><th>Monto</th>":""}</tr></thead><tbody>${M.q.map(q=>{const c=chg(q);return `<tr><td><b>${esc(q.c)}</b><span class="co">${esc(q.n)}</span></td><td class="num">${usd(q.p)}</td><td class="num ${cls(c)}">${pct(c)}</td>${full?`<td class="num">${usd(q.a)}</td><td class="num">${usd(q.v,0)}</td>`:""}</tr>`}).join("")}</tbody></table></div>`}
+function bars(){const mx=Math.max(1,...M.q.map(q=>Math.abs(chg(q))));return `<div class="bars">${[...M.q].sort((a,b)=>chg(b)-chg(a)).map(q=>{const c=chg(q),w=Math.abs(c)/mx*50;return `<div class="bar"><span><b>${esc(q.c)}</b> <span class="by">${esc(q.n)}</span></span><span class="tr"><i style="${c>=0?`left:50%;width:${w}%;background:var(--up)`:`left:${50-w}%;width:${w}%;background:var(--dn)`}"></i></span><span class="num ${cls(c)}" style="text-align:right">${pct(c)}</span></div>`}).join("")}</div>`}
+function sumry(){const up=M.q.filter(q=>chg(q)>0.0001).length,dn=M.q.filter(q=>chg(q)<-0.0001).length,tot=M.q.reduce((s,q)=>s+ +q.v,0);return `${up} suben, ${dn} bajan, ${M.q.length-up-dn} sin cambio · Monto total ${usd(tot,0)}`}
+function bigchart(){const best=[...M.q].sort((a,b)=>b.v-a.v).slice(0,6);const mx=Math.max(...best.map(q=>q.v));
+  return `<div class="fig" id="fg" data-v='${esc(JSON.stringify(best.map(q=>[q.c,q.v])))}'><svg id="fs2" role="img" aria-label="Monto negociado por emisor"></svg></div><p class="by" style="margin:6px 0 0">Emisores con mayor monto negociado en la jornada del ${esc(fmt(M.d))} (USD, datos de ejemplo).</p>`}
+let ro=null;
+function drawFig(){const f=document.getElementById("fg"),s=document.getElementById("fs2");if(!f||!s)return;const d=JSON.parse(f.dataset.v);const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const mx=Math.max(...d.map(x=>x[1])),pad=28,bw=(W-pad)/d.length;
+  s.innerHTML=d.map((x,i)=>{const h=(H-60)*x[1]/mx,X=pad/2+i*bw+bw*.15,w=bw*.7;return `<rect x="${X}" y="${H-28-h}" width="${w}" height="${h}" fill="${i?"var(--ink)":"var(--cel)"}" opacity="${i?.82:1}"/><text x="${X+w/2}" y="${H-34-h}" text-anchor="middle" font-size="13" fill="var(--ink)" font-family="IBM Plex Mono">${W<520?"$"+Math.round(x[1]/1000)+"k":usd(x[1],0)}</text><text x="${X+w/2}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--soft)" font-family="Public Sans" font-weight="600">${esc(x[0])}</text>`}).join("")+`<line x1="0" x2="${W}" y1="${H-28}" y2="${H-28}" stroke="var(--ink)"/>`}
+const meta=a=>`<span class="kick">${esc(a.s)}</span> <span class="by">· ${esc(a.a)} · ${esc(fmt(a.f))}</span>`;
+const card=a=>`<article class="card" data-id="${esc(a.id)}" tabindex="0"><div>${meta(a)}</div><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></article>`;
+const secs=document.getElementById("secs"),view=document.getElementById("view");
+function drawSecs(){secs.innerHTML=SECS.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sec}">${esc(s)}</button>`).join("")+`<button type="button" class="pub" data-go="redaccion">Redacción</button>`}
+function draw(){
+  const L=all();tape();
+  if(sec==="Mercados"){const l=L.filter(a=>a.s===sec);
+    view.innerHTML=`<div class="blkh" style="margin-top:0"><h2>Mercados · cierre del ${esc(fmtL(M.d))}</h2></div><p class="by" style="margin-top:-8px">${esc(sumry())}</p><div class="two"><div>${table(1)}</div><div><h3 style="font-size:20px">Variación del día</h3>${bars()}</div></div><section class="blk"><div class="blkh"><h2>Notas de mercados</h2></div><div class="grid">${l.map(card).join("")||'<div class="empty">Sin notas todavía.</div>'}</div></section>`;return}
+  if(sec!=="Portada"){const l=L.filter(a=>a.s===sec);
+    view.innerHTML=`<div class="blkh" style="margin-top:0"><h2>${esc(sec)}</h2><span class="by">${l.length} ${l.length===1?"nota":"notas"}</span></div>`+(l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty">Todavía no hay notas en esta sección.</div>`);return}
+  const lead=L.find(a=>a.h)||L[0],rest=L.filter(a=>a!==lead);
+  const op=rest.find(a=>a.s==="Opinión"),side=rest.filter(a=>a!==op).slice(0,2),grid=rest.filter(a=>!side.includes(a)&&a!==op).slice(0,6);
+  view.innerHTML=`<section class="lead"><div><article class="main" data-id="${esc(lead.id)}" tabindex="0">${meta(lead)}<h1>${esc(lead.t)}</h1><p class="dek">${esc(lead.d)}</p></article>${bigchart()}</div>
+  <aside class="mk"><div class="hd"><h2>Bolsa Ecuador</h2><span class="by">Cierre ${esc(fmt(M.d))}</span></div><p class="by" style="margin:0 0 6px">${esc(sumry())}</p>${table(0)}<div class="side">${side.map(a=>`<article class="it" data-id="${esc(a.id)}" tabindex="0">${meta(a)}<h3>${esc(a.t)}</h3></article>`).join("")}</div></aside></section>
+  <section class="blk"><div class="blkh"><h2>Últimas noticias</h2></div><div class="grid">${grid.map(card).join("")}</div></section>
+  <section class="blk two">${op?`<div><div class="blkh"><h2>Opinión</h2></div><article class="op" data-id="${esc(op.id)}" tabindex="0"><span class="kick">${esc(op.a)}</span><h3>${esc(op.t)}</h3><p>${esc(op.d)}</p></article></div>`:"<div></div>"}
+  <div class="mr"><div class="blkh"><h2>Lo más leído</h2></div><ol>${L.slice(0,5).map(a=>`<li data-id="${esc(a.id)}" tabindex="0"><div><h4>${esc(a.t)}</h4><span class="by">${esc(a.s)}</span></div></li>`).join("")}</ol></div></section>`;
+  const fg=document.getElementById("fg");if(fg){if(ro)ro.disconnect();ro=new ResizeObserver(drawFig);ro.observe(fg)}
+}
+function body(b){return b.split(/\n\s*\n/).map(p=>p.startsWith("### ")?`<h3>${esc(p.slice(4))}</h3>`:`<p>${esc(p)}</p>`).join("")}
+const reader=document.getElementById("reader"),sheet=document.getElementById("sheet");let last=null;
+function open(id){const a=all().find(x=>x.id===id);if(!a)return;last=document.activeElement;
+  sheet.innerHTML=`<button class="close" type="button" id="cx" aria-label="Cerrar">×</button><div>${meta(a)}</div><h2 id="rt">${esc(a.t)}</h2><p class="dek">${esc(a.d)}</p><div class="body">${body(a.b)}</div>`;
+  reader.classList.add("on");sheet.scrollTop=0;document.getElementById("cx").focus()}
+function shut(){reader.classList.remove("on");if(last)last.focus()}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-s]");if(s){sec=s.dataset.s;drawSecs();draw();window.scrollTo({top:0,behavior:"smooth"});return}
+  const g=e.target.closest("[data-go]");if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:"smooth"});return}
+  if(e.target===reader||e.target.id==="cx"){shut();return}
+  const n=e.target.closest("[data-id]");if(n&&!reader.contains(n))open(n.dataset.id)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&reader.classList.contains("on"))shut();if(e.key==="Enter"&&e.target.matches?.("[data-id]"))open(e.target.dataset.id)});
+// cotizaciones
+const edb=document.getElementById("edb"),jd=document.getElementById("jd"),qok=document.getElementById("qok");
+function drawEd(){jd.value=M.d;edb.innerHTML=M.q.map((q,i)=>`<tr><td><b>${esc(q.c)}</b><span class="co">${esc(q.n)}</span></td><td><input id="p${i}" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(q.p)}" aria-label="Cierre ${esc(q.n)}"></td><td><input id="v${i}" type="number" step="1" min="0" inputmode="numeric" value="${esc(q.v)}" aria-label="Monto ${esc(q.n)}"></td></tr>`).join("")}
+document.getElementById("sv").addEventListener("click",()=>{M.q.forEach((q,i)=>{const p=parseFloat(document.getElementById("p"+i).value),v=parseFloat(document.getElementById("v"+i).value);if(p>=0)q.p=p;if(v>=0)q.v=v});if(jd.value)M.d=jd.value;put(QK,M);draw();qok.textContent="Cierre guardado: la portada y la cinta ya muestran los nuevos precios."});
+document.getElementById("nj").addEventListener("click",()=>{M.q.forEach(q=>{q.a=q.p;q.v=0});M.d=ld(new Date());put(QK,M);drawEd();draw();qok.textContent="Nueva jornada lista: escribe los cierres de hoy y pulsa Guardar cierre."});
+document.getElementById("rq").addEventListener("click",()=>{M={d:C.fechaJornada||ld(new Date()),q:Q0.map(x=>({...x})),base:JSON.stringify(C.acciones)};put(QK,M);drawEd();draw();qok.textContent="Valores del archivo restaurados."});
+// notas
+const fs=document.getElementById("fs");fs.innerHTML=SECS.slice(1).map(s=>`<option>${esc(s)}</option>`).join("");
+const ok=document.getElementById("ok");
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();if(!v("ft")||!v("fd")||!v("fb"))return;
+  const h=document.getElementById("fl").checked;if(h)mine.forEach(m=>m.h=0);
+  mine.unshift({id:"m"+Date.now(),s:fs.value,t:v("ft"),d:v("fd"),a:v("fa")||"Redacción",b:v("fb"),f:ld(new Date()),h:h?1:0});
+  put(NK,mine);sec="Portada";drawSecs();draw();e.target.reset();document.getElementById("fa").value="Redacción";
+  ok.textContent="Publicada (solo en tu navegador).";window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("rs").addEventListener("click",()=>{mine=[];put(NK,mine);draw();ok.textContent="Pruebas borradas."});
+document.getElementById("today").textContent=n0.toLocaleDateString("es-EC",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+// marca: todo sale de window.DIARIO
+{const nm=(C.nombre||"Diario").trim(),i=nm.lastIndexOf(" "),a=i>0?nm.slice(0,i+1):"",b=i>0?nm.slice(i+1):nm;
+ for(const id of ["lg1","lg2"]){const el=document.getElementById(id);el.textContent=a;const bb=document.createElement("b");bb.textContent=b;el.appendChild(bb)}
+ document.getElementById("lg2").querySelector("b").style.color="#5fb8ee";
+ document.title=nm;document.getElementById("lema").textContent=C.lema||"";
+ document.getElementById("ciu").textContent=C.ciudad||"";document.getElementById("pie").textContent=(C.lema||"")+(C.ciudad?". "+C.ciudad+".":"");
+ document.getElementById("mail").textContent=C.correo||"";document.getElementById("avi").textContent=C.aviso||"";
+ if(C.avisoPrueba)document.getElementById("flt").textContent=C.avisoPrueba;else document.getElementById("flash").hidden=true;
+ if(/^#[0-9a-f]{6}$/i.test(C.color||""))document.documentElement.style.setProperty("--cel",C.color);}
+drawSecs();drawEd();draw();
+}
+</script>
+</body>
+</html>
